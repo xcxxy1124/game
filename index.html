@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>🐾 你愿意成为我的小狗吗？</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(160deg, #ffb6c1 0%, #ffc0cb 40%, #ffe4e1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Comic Neue", "PingFang SC", "华文楷体", "KaiTi", "Noto Sans", cursive, sans-serif;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+            padding: 15px;
+            transition: background 0.4s;
+        }
+
+        /* 漂浮爱心背景 */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.25;
+            animation: floatUp 8s infinite ease-in;
+            bottom: -50px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(180deg);
+                opacity: 0;
+            }
+        }
+
+        .game-wrapper {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 245, 250, 0.7);
+            backdrop-filter: blur(25px);
+            border-radius: 60px;
+            padding: 25px 20px 30px;
+            box-shadow: 0 30px 50px rgba(255, 105, 135, 0.4), 0 0 0 2px rgba(255, 240, 245, 0.9);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+            border: 2px solid #fff5f9;
+            min-height: 500px;
+        }
+
+        /* 卡通形象区域 */
+        .character-stage {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .main-character {
+            font-size: 7rem;
+            filter: drop-shadow(0 12px 12px rgba(255, 80, 120, 0.5));
+            transition: transform 0.3s ease;
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        .dialogue-bubble {
+            background: #ffffff;
+            border-radius: 35px 35px 35px 10px;
+            padding: 15px 25px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #c44b6b;
+            box-shadow: 0 12px 18px rgba(255, 140, 160, 0.35);
+            position: relative;
+            max-width: 90%;
+            text-align: center;
+            border: 2px solid #ffb7c5;
+            background: #fff9fb;
+            transition: all 0.3s;
+        }
+
+        /* 甜蜜结果画面（初始隐藏） */
+        .happy-ending {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .couple-emoji {
+            font-size: 7rem;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            filter: drop-shadow(0 12px 15px rgba(255, 90, 130, 0.5));
+            margin-bottom: 15px;
+        }
+
+        .sweet-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #d43f66;
+            background: #fff5f9;
+            padding: 12px 28px;
+            border-radius: 50px;
+            box-shadow: 0 10px 20px rgba(255, 130, 150, 0.4);
+            letter-spacing: 2px;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.3);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* 按钮区域 */
+        .button-area {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            width: 100%;
+            margin-top: 15px;
+            transition: all 0.4s ease;
+        }
+
+        .choice-btn {
+            border: none;
+            border-radius: 100px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1.2);
+            box-shadow: 0 10px 0 #d96b82, 0 12px 25px rgba(220, 100, 130, 0.5);
+            background: #ffa5b9;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            white-space: nowrap;
+            line-height: 1.2;
+            position: relative;
+            letter-spacing: 1px;
+            border: 2px solid #ffffffd0;
+            padding: 16px 33px;
+            font-size: 1.7rem;
+            transform: translateY(0);
+        }
+
+        .choice-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 0 #b44b62, 0 8px 18px rgba(200, 80, 100, 0.6);
+        }
+
+        /* 愿意按钮特殊样式 */
+        #yesBtn {
+            background: #ff85a1;
+            box-shadow: 0 10px 0 #c6536e, 0 12px 25px rgba(230, 90, 120, 0.5);
+        }
+
+        /* 不要按钮初始 */
+        #noBtn {
+            background: #ffb3c6;
+            color: #b8405a;
+            box-shadow: 0 10px 0 #d68497, 0 12px 25px rgba(200, 120, 135, 0.45);
+            transition: all 0.35s cubic-bezier(0.34, 1.3, 0.7, 1);
+        }
+
+        /* 当拒绝多次后，愿意按钮被挤压得很小 */
+        .yes-shrink {
+            font-size: 0.9rem !important;
+            padding: 10px 18px !important;
+            opacity: 0.8;
+            transition: all 0.4s;
+        }
+
+        /* 手机控制中心模拟（纯装饰） */
+        .control-center-deco {
+            position: absolute;
+            bottom: 12px;
+            right: 20px;
+            font-size: 1.8rem;
+            opacity: 0.5;
+            z-index: 30;
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            padding: 6px 18px;
+            border-radius: 30px;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 漂浮爱心 -->
+    <div class="hearts-bg" id="heartsContainer"></div>
+
+    <div class="game-wrapper" id="gameWrapper">
+        <!-- 卡通与对话区域（初始状态） -->
+        <div class="character-stage" id="characterStage">
+            <div class="main-character" id="mainEmoji">🐶</div>
+            <div class="dialogue-bubble" id="dialogueText">你愿意成为我的小狗吗？</div>
+        </div>
+
+        <!-- 甜蜜结局画面（隐藏） -->
+        <div class="happy-ending" id="happyEnding">
+            <div class="couple-emoji">
+                <span>🐶</span><span style="font-size:3rem; margin:0 5px;">❤️</span><span>🐶</span>
+            </div>
+            <div class="sweet-text">!!!小狗你好呀!!! (＞ω＜)♡°</div>
+        </div>
+
+        <!-- 按钮区域 -->
+        <div class="button-area" id="buttonArea">
+            <button class="choice-btn" id="yesBtn">🐾 愿意</button>
+            <button class="choice-btn" id="noBtn">🙅 不要</button>
+        </div>
+
+        <!-- 装饰性控制中心图标 -->
+        <div class="control-center-deco">
+            <span>📶</span><span>📷</span><span>💡</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // 元素
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const mainEmoji = document.getElementById('mainEmoji');
+            const dialogueText = document.getElementById('dialogueText');
+            const characterStage = document.getElementById('characterStage');
+            const happyEnding = document.getElementById('happyEnding');
+            const buttonArea = document.getElementById('buttonArea');
+
+            // 拒绝次数计数器
+            let rejectCount = 0;
+
+            // 拒绝按钮的文字序列（根据次数）
+            const noTexts = [
+                "你认真的吗...",      // 第1次拒绝后
+                "要不再想想？",      // 第2次
+                "不许选这个！",      // 第3次
+                "呜...真的不要吗😢",// 第4次
+                "我哭给你看😭",     // 第5次
+                "心碎了💔",         // 第6次及以后
+            ];
+
+            // 对应的卡通表情
+            const emojiByReject = [
+                "🤔", // 1次 疑惑
+                "😟", // 2次 着急
+                "😣", // 3次 委屈
+                "😢", // 4次 哭泣
+                "😭", // 5次 大哭
+                "🥺", // 6次及以上 超可怜
+            ];
+
+            // 对话气泡文字（随拒绝变化）
+            const dialogueByReject = [
+                "你认真的吗...",
+                "要不再想想？",
+                "不许选这个！",
+                "呜…真的不要吗",
+                "你真的忍心吗😭",
+                "小狗好伤心…💧",
+            ];
+
+            // 生成漂浮爱心
+            function createFloatingHearts() {
+                const container = document.getElementById('heartsContainer');
+                const hearts = ['❤️', '💕', '💖', '💗', '🐾', '🌸', '✨'];
+                for (let i = 0; i < 18; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'heart-float';
+                    span.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    span.style.left = Math.random() * 95 + '%';
+                    span.style.fontSize = (1.5 + Math.random() * 2.5) + 'rem';
+                    span.style.animationDuration = (6 + Math.random() * 10) + 's';
+                    span.style.animationDelay = Math.random() * 8 + 's';
+                    container.appendChild(span);
+                }
+            }
+            createFloatingHearts();
+
+            // 重置到初始状态（如果用户想重新开始？但游戏无重置，只单次）
+            // 不需要重置，因为只能选择愿意或一直不要。
+
+            // 处理“不要”按钮点击
+            function handleNoClick() {
+                rejectCount++;
+
+                // 更新卡通表情
+                const emojiIndex = Math.min(rejectCount - 1, emojiByReject.length - 1);
+                mainEmoji.textContent = emojiByReject[emojiIndex];
+
+                // 更新对话气泡
+                const dialogueIndex = Math.min(rejectCount - 1, dialogueByReject.length - 1);
+                dialogueText.textContent = dialogueByReject[dialogueIndex];
+
+                // 更新不要按钮的文字
+                const btnTextIndex = Math.min(rejectCount - 1, noTexts.length - 1);
+                noBtn.textContent = noTexts[btnTextIndex];
+
+                // ----- 核心：慢慢放大“不要”按钮，挤压“愿意”按钮 -----
+                // 基础尺寸每次增加，使用transform scale或者直接改字体/padding
+                // 这里使用font-size和padding，配合transition实现平滑放大
+                const baseFontSize = 1.7 + rejectCount * 1.15; // 每次增大很多
+                const basePaddingV = 16 + rejectCount * 8;
+                const basePaddingH = 33 + rejectCount * 12;
+
+                // 限制最大尺寸避免完全超出屏幕（但可以很大）
+                noBtn.style.fontSize = Math.min(baseFontSize, 8) + 'rem';
+                noBtn.style.padding = `${Math.min(basePaddingV, 45)}px ${Math.min(basePaddingH, 70)}px`;
+
+                // 当拒绝次数>=3，开始明显挤压“愿意”按钮
+                if (rejectCount >= 3) {
+                    yesBtn.classList.add('yes-shrink');
+                    // 并且让愿意按钮进一步缩小
+                    yesBtn.style.fontSize = Math.max(0.8, 1.7 - rejectCount * 0.25) + 'rem';
+                    yesBtn.style.padding = `${Math.max(6, 16 - rejectCount * 2)}px ${Math.max(10, 33 - rejectCount * 4)}px`;
+                }
+
+                // 当拒绝次数很多时，让不要按钮几乎占满按钮区域宽度
+                if (rejectCount >= 5) {
+                    noBtn.style.width = '92%';
+                    noBtn.style.borderRadius = '60px';
+                }
+
+                // 添加一点点俏皮动画
+                noBtn.style.transform = 'scale(1.03)';
+                setTimeout(() => { noBtn.style.transform = ''; }, 120);
+
+                // 如果拒绝超过6次，卡通开始哭泣并微微抖动
+                if (rejectCount >= 6) {
+                    mainEmoji.style.animation = 'shake 0.5s ease';
+                    setTimeout(() => { mainEmoji.style.animation = ''; }, 500);
+                }
+            }
+
+            // 抖动动画定义
+            const styleSheet = document.createElement("style");
+            styleSheet.textContent = `
+                @keyframes shake {
+                    0%,100% { transform: translateX(0); }
+                    25% { transform: translateX(-8px); }
+                    75% { transform: translateX(8px); }
+                }
+            `;
+            document.head.appendChild(styleSheet);
+
+            // 处理“愿意”按钮点击 -> 甜蜜结局
+            function handleYesClick() {
+                // 隐藏初始卡通阶段和按钮区域
+                characterStage.style.display = 'none';
+                buttonArea.style.display = 'none';
+
+                // 显示甜蜜画面
+                happyEnding.style.display = 'flex';
+
+                // 修改背景更甜
+                document.body.style.background = 'linear-gradient(160deg, #fecfdc 0%, #ffdde6 40%, #ffeef4 100%)';
+
+                // 可以放一些彩带效果（简单撒花）
+                for (let i = 0; i < 12; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('span');
+                        confetti.textContent = ['🎉','💖','🐾','🎀','✨'][Math.floor(Math.random()*5)];
+                        confetti.style.position = 'fixed';
+                        confetti.style.left = Math.random() * 90 + '%';
+                        confetti.style.top = '-20px';
+                        confetti.style.fontSize = '2.5rem';
+                        confetti.style.zIndex = '100';
+                        confetti.style.animation = 'floatUp 3s ease-out forwards';
+                        document.body.appendChild(confetti);
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 80);
+                }
+            }
+
+            // 绑定点击事件
+            noBtn.addEventListener('click', handleNoClick);
+            yesBtn.addEventListener('click', handleYesClick);
+
+            // 移动端触摸优化，防止双击缩放干扰（不影响）
+            yesBtn.addEventListener('touchstart', (e) => { e.preventDefault(); handleYesClick(); });
+            noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); handleNoClick(); });
+
+            // 初始时给不要按钮设定transition让放大平滑
+            noBtn.style.transition = 'font-size 0.3s ease, padding 0.3s ease, width 0.3s ease, border-radius 0.3s ease, transform 0.15s';
+            yesBtn.style.transition = 'font-size 0.3s ease, padding 0.3s ease, opacity 0.3s';
+        })();
+    </script>
+</body>
+</html>
