@@ -15,17 +15,17 @@
             background: linear-gradient(160deg, #ffb6c1 0%, #ffc0cb 40%, #ffe4e1 100%);
             min-height: 100vh;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
             font-family: "Comic Neue", "PingFang SC", "华文楷体", "KaiTi", "Noto Sans", cursive, sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             position: relative;
             user-select: none;
-            padding: 15px;
+            padding: 20px 15px 30px;
             transition: background 0.4s;
         }
 
-        /* 漂浮爱心背景 */
         .hearts-bg {
             position: fixed;
             top: 0;
@@ -75,9 +75,9 @@
             transition: all 0.3s ease;
             border: 2px solid #fff5f9;
             min-height: 500px;
+            margin-bottom: 20px;
         }
 
-        /* 卡通形象区域 */
         .character-stage {
             width: 100%;
             display: flex;
@@ -86,7 +86,6 @@
             justify-content: center;
             margin-bottom: 20px;
             transition: all 0.4s;
-            position: relative;
         }
 
         .main-character {
@@ -105,7 +104,6 @@
             font-weight: 700;
             color: #c44b6b;
             box-shadow: 0 12px 18px rgba(255, 140, 160, 0.35);
-            position: relative;
             max-width: 90%;
             text-align: center;
             border: 2px solid #ffb7c5;
@@ -113,7 +111,6 @@
             transition: all 0.3s;
         }
 
-        /* 甜蜜结果画面（初始隐藏） */
         .happy-ending {
             display: none;
             flex-direction: column;
@@ -154,7 +151,6 @@
             }
         }
 
-        /* 按钮区域 */
         .button-area {
             display: flex;
             flex-wrap: wrap;
@@ -181,7 +177,6 @@
             text-align: center;
             white-space: nowrap;
             line-height: 1.2;
-            position: relative;
             letter-spacing: 1px;
             border: 2px solid #ffffffd0;
             padding: 16px 33px;
@@ -194,13 +189,11 @@
             box-shadow: 0 5px 0 #b44b62, 0 8px 18px rgba(200, 80, 100, 0.6);
         }
 
-        /* 愿意按钮特殊样式 */
         #yesBtn {
             background: #ff85a1;
             box-shadow: 0 10px 0 #c6536e, 0 12px 25px rgba(230, 90, 120, 0.5);
         }
 
-        /* 不要按钮初始 */
         #noBtn {
             background: #ffb3c6;
             color: #b8405a;
@@ -208,15 +201,14 @@
             transition: all 0.35s cubic-bezier(0.34, 1.3, 0.7, 1);
         }
 
-        /* 当拒绝多次后，愿意按钮被挤压得很小 */
-        .yes-shrink {
+        /* 当愿意按钮挤压不要按钮时，不要按钮会缩小 */
+        .no-shrink {
             font-size: 0.9rem !important;
             padding: 10px 18px !important;
             opacity: 0.8;
             transition: all 0.4s;
         }
 
-        /* 手机控制中心模拟（纯装饰） */
         .control-center-deco {
             position: absolute;
             bottom: 12px;
@@ -232,21 +224,35 @@
             border-radius: 30px;
             box-shadow: 0 5px 12px rgba(0,0,0,0.05);
         }
+
+        /* 底部定制文字 */
+        .custom-footer {
+            position: relative;
+            z-index: 25;
+            margin-top: 15px;
+            font-size: 1.2rem;
+            color: #c94b6b;
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 10px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 15px rgba(255, 105, 135, 0.25);
+            border: 1px solid #fff0f5;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
-
-    <!-- 漂浮爱心 -->
     <div class="hearts-bg" id="heartsContainer"></div>
 
     <div class="game-wrapper" id="gameWrapper">
-        <!-- 卡通与对话区域（初始状态） -->
         <div class="character-stage" id="characterStage">
             <div class="main-character" id="mainEmoji">🐶</div>
             <div class="dialogue-bubble" id="dialogueText">你愿意成为我的小狗吗？</div>
         </div>
 
-        <!-- 甜蜜结局画面（隐藏） -->
         <div class="happy-ending" id="happyEnding">
             <div class="couple-emoji">
                 <span>🐶</span><span style="font-size:3rem; margin:0 5px;">❤️</span><span>🐶</span>
@@ -254,21 +260,21 @@
             <div class="sweet-text">!!!小狗你好呀!!! (＞ω＜)♡°</div>
         </div>
 
-        <!-- 按钮区域 -->
         <div class="button-area" id="buttonArea">
             <button class="choice-btn" id="yesBtn">🐾 愿意</button>
             <button class="choice-btn" id="noBtn">🙅 不要</button>
         </div>
 
-        <!-- 装饰性控制中心图标 -->
         <div class="control-center-deco">
             <span>📶</span><span>📷</span><span>💡</span>
         </div>
     </div>
 
+    <!-- 定制联系 -->
+    <div class="custom-footer">定制私—1782876934</div>
+
     <script>
         (function() {
-            // 元素
             const yesBtn = document.getElementById('yesBtn');
             const noBtn = document.getElementById('noBtn');
             const mainEmoji = document.getElementById('mainEmoji');
@@ -277,30 +283,21 @@
             const happyEnding = document.getElementById('happyEnding');
             const buttonArea = document.getElementById('buttonArea');
 
-            // 拒绝次数计数器
             let rejectCount = 0;
 
-            // 拒绝按钮的文字序列（根据次数）
             const noTexts = [
-                "你认真的吗...",      // 第1次拒绝后
-                "要不再想想？",      // 第2次
-                "不许选这个！",      // 第3次
-                "呜...真的不要吗😢",// 第4次
-                "我哭给你看😭",     // 第5次
-                "心碎了💔",         // 第6次及以后
+                "你认真的吗...",
+                "要不再想想？",
+                "不许选这个！",
+                "呜...真的不要吗😢",
+                "我哭给你看😭",
+                "心碎了💔",
             ];
 
-            // 对应的卡通表情
             const emojiByReject = [
-                "🤔", // 1次 疑惑
-                "😟", // 2次 着急
-                "😣", // 3次 委屈
-                "😢", // 4次 哭泣
-                "😭", // 5次 大哭
-                "🥺", // 6次及以上 超可怜
+                "🤔", "😟", "😣", "😢", "😭", "🥺"
             ];
 
-            // 对话气泡文字（随拒绝变化）
             const dialogueByReject = [
                 "你认真的吗...",
                 "要不再想想？",
@@ -310,7 +307,6 @@
                 "小狗好伤心…💧",
             ];
 
-            // 生成漂浮爱心
             function createFloatingHearts() {
                 const container = document.getElementById('heartsContainer');
                 const hearts = ['❤️', '💕', '💖', '💗', '🐾', '🌸', '✨'];
@@ -327,62 +323,46 @@
             }
             createFloatingHearts();
 
-            // 重置到初始状态（如果用户想重新开始？但游戏无重置，只单次）
-            // 不需要重置，因为只能选择愿意或一直不要。
-
-            // 处理“不要”按钮点击
             function handleNoClick() {
                 rejectCount++;
 
-                // 更新卡通表情
                 const emojiIndex = Math.min(rejectCount - 1, emojiByReject.length - 1);
                 mainEmoji.textContent = emojiByReject[emojiIndex];
 
-                // 更新对话气泡
                 const dialogueIndex = Math.min(rejectCount - 1, dialogueByReject.length - 1);
                 dialogueText.textContent = dialogueByReject[dialogueIndex];
 
-                // 更新不要按钮的文字
                 const btnTextIndex = Math.min(rejectCount - 1, noTexts.length - 1);
                 noBtn.textContent = noTexts[btnTextIndex];
 
-                // ----- 核心：慢慢放大“不要”按钮，挤压“愿意”按钮 -----
-                // 基础尺寸每次增加，使用transform scale或者直接改字体/padding
-                // 这里使用font-size和padding，配合transition实现平滑放大
-                const baseFontSize = 1.7 + rejectCount * 1.15; // 每次增大很多
-                const basePaddingV = 16 + rejectCount * 8;
-                const basePaddingH = 33 + rejectCount * 12;
+                // 核心改动：放大“愿意”按钮，挤压“不要”按钮
+                const yesBaseFont = 1.7 + rejectCount * 1.15;
+                const yesPaddingV = 16 + rejectCount * 8;
+                const yesPaddingH = 33 + rejectCount * 12;
 
-                // 限制最大尺寸避免完全超出屏幕（但可以很大）
-                noBtn.style.fontSize = Math.min(baseFontSize, 8) + 'rem';
-                noBtn.style.padding = `${Math.min(basePaddingV, 45)}px ${Math.min(basePaddingH, 70)}px`;
+                yesBtn.style.fontSize = Math.min(yesBaseFont, 8) + 'rem';
+                yesBtn.style.padding = `${Math.min(yesPaddingV, 45)}px ${Math.min(yesPaddingH, 70)}px`;
 
-                // 当拒绝次数>=3，开始明显挤压“愿意”按钮
                 if (rejectCount >= 3) {
-                    yesBtn.classList.add('yes-shrink');
-                    // 并且让愿意按钮进一步缩小
-                    yesBtn.style.fontSize = Math.max(0.8, 1.7 - rejectCount * 0.25) + 'rem';
-                    yesBtn.style.padding = `${Math.max(6, 16 - rejectCount * 2)}px ${Math.max(10, 33 - rejectCount * 4)}px`;
+                    noBtn.classList.add('no-shrink');
+                    noBtn.style.fontSize = Math.max(0.8, 1.7 - rejectCount * 0.25) + 'rem';
+                    noBtn.style.padding = `${Math.max(6, 16 - rejectCount * 2)}px ${Math.max(10, 33 - rejectCount * 4)}px`;
                 }
 
-                // 当拒绝次数很多时，让不要按钮几乎占满按钮区域宽度
                 if (rejectCount >= 5) {
-                    noBtn.style.width = '92%';
-                    noBtn.style.borderRadius = '60px';
+                    yesBtn.style.width = '92%';
+                    yesBtn.style.borderRadius = '60px';
                 }
 
-                // 添加一点点俏皮动画
-                noBtn.style.transform = 'scale(1.03)';
-                setTimeout(() => { noBtn.style.transform = ''; }, 120);
+                yesBtn.style.transform = 'scale(1.03)';
+                setTimeout(() => { yesBtn.style.transform = ''; }, 120);
 
-                // 如果拒绝超过6次，卡通开始哭泣并微微抖动
                 if (rejectCount >= 6) {
                     mainEmoji.style.animation = 'shake 0.5s ease';
                     setTimeout(() => { mainEmoji.style.animation = ''; }, 500);
                 }
             }
 
-            // 抖动动画定义
             const styleSheet = document.createElement("style");
             styleSheet.textContent = `
                 @keyframes shake {
@@ -393,19 +373,12 @@
             `;
             document.head.appendChild(styleSheet);
 
-            // 处理“愿意”按钮点击 -> 甜蜜结局
             function handleYesClick() {
-                // 隐藏初始卡通阶段和按钮区域
                 characterStage.style.display = 'none';
                 buttonArea.style.display = 'none';
-
-                // 显示甜蜜画面
                 happyEnding.style.display = 'flex';
-
-                // 修改背景更甜
                 document.body.style.background = 'linear-gradient(160deg, #fecfdc 0%, #ffdde6 40%, #ffeef4 100%)';
 
-                // 可以放一些彩带效果（简单撒花）
                 for (let i = 0; i < 12; i++) {
                     setTimeout(() => {
                         const confetti = document.createElement('span');
@@ -422,17 +395,14 @@
                 }
             }
 
-            // 绑定点击事件
             noBtn.addEventListener('click', handleNoClick);
             yesBtn.addEventListener('click', handleYesClick);
 
-            // 移动端触摸优化，防止双击缩放干扰（不影响）
             yesBtn.addEventListener('touchstart', (e) => { e.preventDefault(); handleYesClick(); });
             noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); handleNoClick(); });
 
-            // 初始时给不要按钮设定transition让放大平滑
             noBtn.style.transition = 'font-size 0.3s ease, padding 0.3s ease, width 0.3s ease, border-radius 0.3s ease, transform 0.15s';
-            yesBtn.style.transition = 'font-size 0.3s ease, padding 0.3s ease, opacity 0.3s';
+            yesBtn.style.transition = 'font-size 0.3s ease, padding 0.3s ease, width 0.3s ease, border-radius 0.3s ease, transform 0.15s';
         })();
     </script>
 </body>
